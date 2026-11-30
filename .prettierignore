@@ -1,0 +1,11 @@
+.next
+node_modules
+coverage
+pnpm-lock.yaml
+AD_BS DATES
+docs
+AGENT.md
+CLAUDE.md
+supabase/config.jsonc
+supabase/.temp
+src/lib/supabase/database.types.ts

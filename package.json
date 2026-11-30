@@ -1,0 +1,74 @@
+{
+  "name": "schoolflow",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:reset": "node --env-file=.env.local scripts/dev-project-guard.mjs && supabase db reset --remote && pnpm db:seed",
+    "db:migrate": "supabase migration new",
+    "db:types": "supabase gen types typescript --remote --schema public > src/lib/supabase/database.types.ts",
+    "db:link": "supabase link --project-ref",
+    "db:push": "supabase db push --remote",
+    "db:seed": "node --env-file=.env.local scripts/seed-demo-users.mjs",
+    "db:test": "supabase db query --remote -f supabase/tests/rls_platform.sql && supabase db query --remote -f supabase/tests/auth_login.sql && supabase db query --remote -f supabase/tests/form_field_settings.sql && supabase db query --remote -f supabase/tests/account_access.sql && supabase db query --remote -f supabase/tests/organization_settings.sql && supabase db query --remote -f supabase/tests/audit_viewer.sql && supabase db query --remote -f supabase/tests/employees.sql && supabase db query --remote -f supabase/tests/academic_structure.sql && supabase db query --remote -f supabase/tests/employee_private.sql && supabase db query --remote -f supabase/tests/students.sql && supabase db query --remote -f supabase/tests/csv_import.sql && supabase db query --remote -f supabase/tests/money_setup.sql && supabase db query --remote -f supabase/tests/number_series.sql && supabase db query --remote -f supabase/tests/ledger_core.sql && supabase db query --remote -f supabase/tests/dues_receipts.sql && supabase db query --remote -f supabase/tests/daybook.sql && supabase db query --remote -f supabase/tests/suppliers_purchases.sql && supabase db query --remote -f supabase/tests/inventory_sales.sql && supabase db query --remote -f supabase/tests/corrections.sql && supabase db query --remote -f supabase/tests/dashboard.sql && supabase db query --remote -f supabase/tests/role_matrix.sql && supabase db query --remote -f supabase/tests/month_rehearsal.sql && supabase db query --remote -f supabase/tests/attendance_schema.sql && supabase db query --remote -f supabase/tests/student_attendance.sql && supabase db query --remote -f supabase/tests/employee_attendance.sql && supabase db query --remote -f supabase/tests/my_attendance.sql && supabase db query --remote -f supabase/tests/leave_applications.sql && supabase db query --remote -f supabase/tests/attendance_reports.sql && supabase db query --remote -f supabase/tests/attendance_offline_sync.sql && supabase db query --remote -f supabase/tests/salary.sql && supabase db query --remote -f supabase/tests/salary_journal.sql && supabase db query --remote -f supabase/tests/salary_rehearsal.sql && supabase db query --remote -f supabase/tests/grading.sql && supabase db query --remote -f supabase/tests/exams.sql && supabase db query --remote -f supabase/tests/exams_visibility.sql && supabase db query --remote -f supabase/tests/rolls_symbols.sql && supabase db query --remote -f supabase/tests/marks.sql && supabase db query --remote -f supabase/tests/offline_marks_snapshot.sql && supabase db query --remote -f supabase/tests/results.sql && supabase db query --remote -f supabase/tests/marksheets.sql && supabase db query --remote -f supabase/tests/result_attendance_section.sql && supabase db query --remote -f supabase/tests/certificates.sql && supabase db query --remote -f supabase/tests/routine.sql && supabase db query --remote -f supabase/tests/routine_teacher_bells.sql && supabase db query --remote -f supabase/tests/year_end.sql && supabase db query --remote -f supabase/tests/new_year_setup.sql && supabase db query --remote -f supabase/tests/closed_year.sql && supabase db query --remote -f supabase/tests/results_yearly.sql && supabase db query --remote -f supabase/tests/phase3_role_matrix.sql && supabase db query --remote -f supabase/tests/phase3_rehearsal.sql && supabase db query --remote -f supabase/tests/founders.sql && supabase db query --remote -f supabase/tests/transport.sql && supabase db query --remote -f supabase/tests/collection_reminders.sql && supabase db query --remote -f supabase/tests/reports_part1.sql && supabase db query --remote -f supabase/tests/reports_part2.sql && supabase db query --remote -f supabase/tests/phase4_hardening.sql && supabase db query --remote -f supabase/tests/events_calendar.sql && supabase db query --remote -f supabase/tests/sms_messages.sql && supabase db query --remote -f supabase/tests/student_portal.sql && supabase db query --remote -f supabase/tests/phase5_hardening.sql && supabase db query --remote -f supabase/tests/phase6_cleanup.sql && supabase db query --remote -f supabase/tests/hostel.sql && supabase db query --remote -f supabase/tests/night_attendance.sql && supabase db query --remote -f supabase/tests/two_device_offline.sql && supabase db query --remote -f supabase/tests/mess_laundry.sql && supabase db query --remote -f supabase/tests/outpass_visits.sql && supabase db query --remote -f supabase/tests/health_room.sql && supabase db query --remote -f supabase/tests/phase6_hardening.sql && supabase db query --remote -f supabase/tests/cutover.sql && supabase db query --remote -f supabase/tests/two_factor.sql && supabase db query --remote -f supabase/tests/parallel_run.sql && supabase db query --remote -f supabase/tests/support_requests.sql && supabase db query --remote -f supabase/tests/bootstrap_school.sql && supabase db query --remote -f supabase/tests/fixes_a.sql && supabase db query --remote -f supabase/tests/fixes_b.sql && supabase db query --remote -f supabase/tests/bs_calendar.sql && supabase db query --remote -f supabase/tests/login_lock_pair.sql && supabase db query --remote -f supabase/tests/login_housekeeping.sql && supabase db query --remote -f supabase/tests/audit_retention.sql && supabase db query --remote -f supabase/tests/production_flag.sql && supabase db query --remote -f supabase/tests/sms_worker_overlap.sql && supabase db query --remote -f supabase/tests/founder_names.sql && supabase db query --remote -f supabase/tests/rls_once_per_statement.sql && supabase db query --remote -f supabase/tests/year_fallback.sql && supabase db query --remote -f supabase/tests/routine_fallback.sql",
+    "db:perf": "supabase db query --remote -f supabase/tests/perf/phase1_perf.sql",
+    "check:auth-placeholder": "node --env-file=.env.local scripts/check-placeholder-email.mjs",
+    "db:local-levels": "node scripts/build-local-levels-migration.mjs",
+    "backup:run": "node scripts/backup/backup.mjs",
+    "backup:drill": "node scripts/backup/restore-drill.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "perf:report": "node scripts/perf-report.mjs",
+    "check:secrets": "node scripts/check-client-secrets.mjs"
+  },
+  "browserslist": [
+    "chrome >= 109",
+    "edge >= 109",
+    "firefox >= 115",
+    "safari >= 15",
+    "ios_saf >= 15"
+  ],
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "idb": "8.0.0",
+    "lucide-react": "^1.80.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@types/node": "^26.6.10",
+    "@types/react": "^19.3.2",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "eslint-config-prettier": "^10.1.8",
+    "postcss": "^8.5.33",
+    "prettier": "^3.10.1",
+    "supabase": "^3.4.0",
+    "tailwindcss": "~3.4.17",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "^8.5.23"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+/* The offline page's own style (D-149): a file, not an inline <style>, so the page runs under
+   a CSP without 'unsafe-inline'. The theme stylesheet is not available offline: these are the
+   same Primary and Neutral tokens as src/styles/theme.css (--bg, --text, --primary) and a
+   system font fallback. Plain CSS for Chrome 109. */
+body {
+  margin: 0;
+  font: 14px/1.5 system-ui, sans-serif;
+  background: hsl(215 14% 97%);
+  color: hsl(215 14% 16%);
+}
+main {
+  max-width: 28rem;
+  margin: 15vh auto 0;
+  padding: 0 16px;
+}
+h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+a {
+  color: hsl(214 60% 36%);
+  font-weight: 500;
+}

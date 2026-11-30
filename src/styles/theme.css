@@ -1,0 +1,74 @@
+/*
+ * The ONLY place for colours, the font and sizes (D-031, DESIGN.md section 2).
+ * Three colours: Primary, Neutral, Alert. Tints of the same hue are allowed.
+ * Change a value here and the whole app changes. A test fails the build if colours
+ * or font names appear anywhere else.
+ */
+
+/* one font family: Inter, Latin subset, self-hosted (D-061) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* the only three colours: edit these */
+  --primary-h: 214;
+  --primary-s: 60%;
+  --primary-l: 36%;
+  --neutral-h: 215;
+  --neutral-s: 14%;
+  --neutral-l: 28%;
+  --alert-h: 2;
+  --alert-s: 60%;
+  --alert-l: 45%;
+
+  /* derived tints, same hue (explicit, no color-mix) */
+  --primary: hsl(var(--primary-h) var(--primary-s) var(--primary-l));
+  --primary-strong: hsl(var(--primary-h) var(--primary-s) 28%);
+  --primary-soft: hsl(var(--primary-h) var(--primary-s) 95%);
+  --text: hsl(var(--neutral-h) var(--neutral-s) 16%);
+  --text-muted: hsl(var(--neutral-h) var(--neutral-s) 42%);
+  --border: hsl(var(--neutral-h) var(--neutral-s) 88%);
+  --border-strong: hsl(var(--neutral-h) var(--neutral-s) 76%);
+  --bg: hsl(var(--neutral-h) var(--neutral-s) 97%);
+  --surface: #fff; /* the only literal; part of Neutral */
+  --on-primary: var(--surface);
+  --overlay: hsl(var(--neutral-h) var(--neutral-s) 10% / 0.45);
+  --alert: hsl(var(--alert-h) var(--alert-s) var(--alert-l));
+  --alert-strong: hsl(var(--alert-h) var(--alert-s) 37%);
+  --alert-soft: hsl(var(--alert-h) var(--alert-s) 96%);
+
+  /* one font family; system fallback while the file loads */
+  --font-ui: "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+
+  --radius: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --row-h: 36px;
+  --tap-h: 44px;
+  --sidebar-w: 224px;
+  --sidebar-w-collapsed: 56px;
+  --topbar-h: 48px;
+
+  --shadow-pop: 0 4px 16px hsl(var(--neutral-h) var(--neutral-s) 10% / 0.16);
+  --motion: 120ms;
+}

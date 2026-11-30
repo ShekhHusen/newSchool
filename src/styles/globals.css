@@ -1,0 +1,48 @@
+@import "./theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--weight-normal);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* A4 laser printing (DESIGN, T3.10): every print page is A4 portrait with the same margins,
+   so nothing depends on the browser's paper choice; headers and footers are switched off in
+   the print dialog. Colours stay as the theme sets them (black lines on white paper). */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+/* T7.5 (D-143): long registers and reports over several sheets: the column headings repeat
+   on every sheet and no table row or picture is cut in half between two sheets. */
+@media print {
+  thead {
+    display: table-header-group;
+  }
+  tr,
+  img {
+    break-inside: avoid;
+  }
+}
